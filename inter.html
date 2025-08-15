@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Un juego para ti 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #ffe0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.5em;
+    }
+
+    .question-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+    }
+
+    button {
+      background-color: #ff66a3;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #e6005c;
+    }
+
+    #mensajeFinal {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.8em;
+      color: #b30047;
+      animation: aparecer 1s ease forwards;
+    }
+
+    .corazon {
+      font-size: 3em;
+      animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 Juguemos un juego...</h1>
+  <div class="question-box">
+    <p><strong>¿Qué crees que siento por ti?</strong></p>
+    <button onclick="respuestaIncorrecta()">Nada 😢</button>
+    <button onclick="respuestaIncorrecta()">Somos solo amigos 😊</button>
+    <button onclick="respuestaCorrecta()">¡Me gustas! 💘</button>
+  </div>
+
+  <div id="mensajeFinal">
+    <p class="corazon">❤️</p>
+    <p>Sí... ¡me gustas mucho! 💌</p>
+  </div>
+
+  <script>
+    function respuestaCorrecta() {
+      document.querySelector('.question-box').style.display = 'none';
+      document.getElementById('mensajeFinal').style.display = 'block';
+    }
+
+    function respuestaIncorrecta() {
+      alert("Hmm... inténtalo de nuevo 😉");
+    }
+  </script>
+
+</body>
+</html>
